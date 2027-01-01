@@ -7,7 +7,7 @@ $previousMode = $env:DROIDPUB_OFFLINE_TEST
 try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $app = 'DroidPub - Chip Maker'
-    $name = "DroidPub-Chip-Maker-0.3.1-alpha.4-Windows"
+    $name = "DroidPub-Chip-Maker-0.3.1-alpha.5-Windows"
     $work = Join-Path $PWD ('.build\pack-' + [guid]::NewGuid().ToString('N').Substring(0,10))
     $build = Join-Path $work 'source'
     $root = Join-Path $build "dist\$app"

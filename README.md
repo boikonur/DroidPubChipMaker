@@ -2,7 +2,7 @@
 
 Give your Droid Depot BB or R/C droid a new startup sound, sleep sound or remote response. You can listen and edit without a programmer.
 
-**[Download for Windows 10 and 11](https://github.com/boikonur/DroidPubChipMaker/releases/download/v0.3.1-alpha.4/DroidPub-Chip-Maker-0.3.1-alpha.4-Windows.zip)** · [Release notes](https://github.com/boikonur/DroidPubChipMaker/releases)
+**[Download for Windows 10 and 11](https://github.com/boikonur/DroidPubChipMaker/releases/download/v0.3.1-alpha.5/DroidPub-Chip-Maker-0.3.1-alpha.5-Windows.zip)** · [Release notes](https://github.com/boikonur/DroidPubChipMaker/releases)
 
 ![The Activation event selected in DroidPub, with the assigned clip in the middle and replacement sounds on the right](docs/activation.png)
 

@@ -13,7 +13,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly:System.Reflection.AssemblyProduct("DroidPub - Chip Maker")]
 [assembly:System.Reflection.AssemblyDescription("Arrange sound banks, assign events and program Droid Depot sound chips.")]
 [assembly:System.Reflection.AssemblyVersion("0.3.1.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.3.1-alpha.4")]
+[assembly:System.Reflection.AssemblyFileVersion("0.3.1.5")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.3.1-alpha.5")]
 
 namespace ChipMaker
 {
@@ -56,7 +57,7 @@ namespace ChipMaker
                 timer.Tick+=(s,e)=>Fail("Windows UI startup timed out.");
                 timer.Start();
             }
-            Text="DroidPub - Chip Maker  |  0.3.1-alpha.4";
+            Text="DroidPub - Chip Maker  |  0.3.1-alpha.5";
             Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             StartPosition=FormStartPosition.CenterScreen;
             Size available=Screen.FromPoint(Cursor.Position).WorkingArea.Size;
