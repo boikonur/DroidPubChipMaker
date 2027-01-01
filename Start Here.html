@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
+<title>DroidPub - Chip Maker · Your first chip</title>
+<style>
+*{box-sizing:border-box}html{font:17px/1.55 "Segoe UI",sans-serif;background:#081324;color:#c7d7e8}
+body{max-width:1180px;margin:auto;padding:3vw}header{margin-bottom:26px}
+small{font-size:.83em;color:#ffda8b;font-weight:bold;letter-spacing:.13em}
+h1,h2,strong{color:#f3faff}h1{font-size:clamp(28px,4vw,47px);margin:7px 0 0}h2{font-size:1.35rem;margin:0}
+a{color:#9fe4ff;text-underline-offset:4px}p{margin:.65em 0;max-width:78ch}
+section{border-top:1px solid #3d5269;padding:26px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:26px;align-items:center}
+img{display:block;width:100%;border:1px solid #3d5269;border-radius:10px}
+span{display:inline-block;background:#9fe4ff;color:#081324;border-radius:50%;width:1.65em;line-height:1.65;text-align:center;margin-right:.45em}
+aside{padding:18px 22px;background:#102338;border-radius:10px}em{color:#ffda8b;font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:16px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #3d5269;overflow-wrap:anywhere}
+th{color:#f3faff}thead th{color:#9fe4ff}tbody th{width:31%}
+article{margin:28px 0;scroll-margin-top:18px}tr{break-inside:avoid}
+code{font: .92em Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:820px){section{display:block}img{margin-top:16px}}
+@media print{body{padding:0}html{font:11pt/1.35 "Segoe UI",sans-serif}html,h1,h2,a,em,strong,small,th,thead th{color:black}aside{background:white}section{break-inside:avoid;padding:12px 0}}
+</style></head>
+<body>
+<header><small>DroidPub - Chip Maker · 0.3.1-alpha.4</small>
+<h1>Your first chip</h1>
+<p>Choose sounds, assign them to droid events and prepare a chip image offline. This preview converts your recordings without G+. Flashing and verification have been tested in simulation. Live writing and droid playback still need testing.</p>
+<p>Extract the entire Windows ZIP and keep the files together. Open <strong>CheckSetup.exe</strong> for a local software check. It leaves the programmer and chip untouched. See <a href="#setup">what you need on this PC</a>.</p>
+<p>In File Explorer, double-click <strong>DroidPub - Chip Maker.exe</strong>. Choose <strong>Project → New</strong> for a BB-8 layout or <strong>Project → Open</strong> for an existing <strong>.dchip</strong> project.</p>
+<p>The starter sounds are test tones. Replace any tones you do not want on your chip.</p>
+
+</header>
+<section><div><h2><span>1</span>Add sounds</h2>
+<p>Under <strong>Sound profile</strong>, keep BB-8 or choose R2. Both profiles assign sounds to events. For a custom greeting, drop a WAV or MP3 into the app or select <strong>Browse files</strong>. Use <strong>Choose folder</strong> to add a collection. Click the play button to listen. Use <strong>Edit clip</strong> to trim a copy.</p>
+<p>Choose <strong>2 · Assign events</strong> in the top row. Your recording stays in <strong>My sounds</strong> until you decide when it should play. Hover over the heading or focus it with Tab for a hint.</p></div>
+</section>
+<section><div><h2><span>2</span>Assign events</h2>
+<p>Choose <strong>Activation</strong> on the left. Click <strong>Use</strong> beside your greeting on the right. It replaces the highlighted sound in the middle. Click <strong>Play activation</strong> to hear it.</p>
+<p>For a bank with several sounds, click the slot you want to replace first. Repeat for Sleep, Remote, Beacon, Blaster or Thrusters as needed.</p>
+<p>Choose <strong>Project → Save</strong> and then <strong>3 · Flash chip</strong> to review the project.</p></div>
+</section>
+<section><div><h2><span>3</span>Flash chip</h2>
+<p>Check your greeting under <strong>Activation</strong>. Choose the affiliation and whether to include accessories. Check any clips listed as left out. Press <strong>Ctrl+S</strong> to save changes.</p>
+<p>Before connecting USB, disconnect other power from the chip and check pin 1, <strong>3.3 V power and 3.3 V signal levels</strong>. The app cannot measure voltage. Close other programmer apps. Click <strong>Detect chip</strong> and look for <strong>EF 40 18</strong>.</p>
+<p>Use <strong>Save backup</strong> first if you want to keep a copy. Click <strong>Flash &amp; verify</strong> and review the confirmation. <em>Confirming erases the entire chip.</em> Keep USB connected until you see <strong>Programmed and verified</strong>.</p></div>
+</section>
+<aside><strong>Do I need a BIN?</strong> No. The app builds this ready-to-write file automatically from your sounds and events. Keep your <strong>.dchip</strong> project to edit it later. <strong>Project → Save As</strong> makes a separate version for another chip.</aside>
+<article id="setup">
+<h2>Dependency matrix</h2>
+<p>Every editor task uses Windows 10 or 11, .NET Framework 4.8 and the Microsoft Edge WebView2 Runtime. A dash means you can skip that component.</p>
+<div style="overflow:auto"><table aria-label="Dependencies by feature" style="min-width:510px">
+<thead><tr><th scope="col">Feature</th><th scope="col">FFmpeg</th><th scope="col">G+ encoder</th><th scope="col">CH341A + driver</th></tr></thead>
+<tbody><tr><th scope="row">Listen, edit and save</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Import supported audio</th><td>Optional</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Build with starter or portable tracks</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Encode a new or edited clip</th><td>—</td><td>Optional</td><td>—</td></tr>
+<tr><th scope="row">Detect a chip or save a backup</th><td>—</td><td>—</td><td>Required</td></tr>
+<tr><th scope="row">Flash or verify a finished BIN</th><td>—</td><td>—</td><td>Required</td></tr>
+<tr><th scope="row">Flash a project with unconverted audio</th><td>—</td><td>Optional</td><td>Required</td></tr></tbody>
+</table></div>
+<h2>Try the built-in encoder</h2>
+<p>Without G+, the built-in encoder runs automatically. If G+ is installed, open <strong>Flash chip → Advanced</strong> with the current project selected and check <strong>Use the built-in SP5 encoder</strong>. Choose <strong>Export BIN</strong> to test a conversion without a programmer. The setting lasts until you close the app.</p>
+<h2>Check this PC</h2>
+<p>Run <strong>Project → Check setup</strong> in the app or open <strong>CheckSetup.exe</strong> on its own. You can edit and save projects without a programmer.</p>
+<table>
+<thead><tr><th scope="col">Task</th><th scope="col">What you need</th></tr></thead>
+<tbody>
+<tr><th scope="row">Open the editor</th><td>Windows 10 or 11, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. The ZIP includes the WebView2 loader and wrappers. The Runtime is a separate Windows component.</td></tr>
+<tr><th scope="row">Import and trim</th><td>WebView2 handles supported formats. If a clip won’t open, try a WAV or add a trusted <code>ffmpeg.exe</code> to the app’s <code>tools</code> folder or Windows <code>PATH</code>. Restart and use <strong>Browse files</strong>. Drag and drop and <strong>Choose folder</strong> use WebView2.</td></tr>
+<tr><th scope="row">Reuse converted sounds</th><td>The ZIP includes converted starter tracks. Portable projects with the same starter pack can reuse their embedded conversions. These tracks and existing BIN files work without G+.</td></tr>
+<tr><th scope="row">Convert new or edited recordings for a chip</th><td>Keep <strong>ChipAudio.exe</strong> beside the editor. It uses the supported encoder from <strong>G+ Gadget 1.2.0</strong> or <strong>G+Eventor 2.3.2</strong> when installed. Otherwise it uses the experimental built-in SP5 encoder automatically.</td></tr>
+<tr><th scope="row">Detect, back up, verify or write</th><td>CH341A in SPI mode, either an existing WinUSB connection (experimental) or the WCH parallel/SPI driver with 32-bit <code>CH341DLL.DLL</code>. Use a 16 MiB Winbond chip with ID <strong>EF 40 18</strong>. If detection fails, close other programmer apps and launch the editor directly from File Explorer.</td></tr>
+</tbody>
+</table>
+<p>The ZIP does not include FFmpeg, Generalplus programs or WCH drivers. You can skip any optional tools you do not need.</p>
+</article>
+<article>
+<h2>Moving to another PC?</h2>
+<p>Choose <strong>Project → Save portable copy</strong> on the first PC. It converts any remaining custom recordings, even unused ones, and saves the results inside the project. This keeps the same converted audio even if the second PC uses a different encoder. The starter sounds stay in the app folder.</p>
+<p>On the second PC, extract the <strong>same ZIP with the same starter pack</strong>. Choose <strong>Project → Open</strong> and select the portable <strong>.dchip</strong>. You can rearrange those sounds and flash them. The app converts new or edited sounds automatically.</p>
+<p>If you only want to copy a finished chip, choose <strong>Advanced → Export BIN</strong>. On the second PC use <strong>Open BIN</strong>, check its filename and follow step 3. Choose <strong>Use current project</strong> to return to your edits.</p>
+</article>
+</body></html>

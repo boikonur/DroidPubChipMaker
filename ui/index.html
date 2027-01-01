@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DroidPub - Chip Maker · Windows</title>
+<link rel="stylesheet" href="console.css"><link rel="stylesheet" href="desktop.css"></head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img alt="" src="mark.png">DroidPub - Chip Maker</div>
+    <div class="projectTools">
+      <button id="projectMenu" aria-expanded="false" aria-controls="projectList">Project ▾</button>
+      <div id="projectList" hidden>
+        <button id="newProject">New <kbd>Ctrl+N</kbd></button>
+        <button id="openProject">Open… <kbd>Ctrl+O</kbd></button>
+        <button id="saveProject">Save <kbd>Ctrl+S</kbd></button>
+        <button id="saveAsProject">Save As… <kbd>Ctrl+Shift+S</kbd></button>
+        <button id="savePortable" title="Include chip-ready copies of all custom recordings for another PC with the same starter pack">Save portable copy…</button>
+        <button id="checkSetup">Check setup</button>
+      </div>
+      <button id="redo" disabled>↷ Redo</button>
+      <button id="undo" disabled>↶ Undo</button>
+      <span id="projectName">New project</span>
+    </div>
+    <div id="targets" role="group" aria-label="Preview body. The sound bank is shared">
+      <button id="modelRC" class="target" aria-pressed="false"><img class="picDepot-RC" alt="" src="rc.png"><span><small>Preview</small>R / C</span></button>
+      <button id="modelBB" class="target" aria-pressed="true"><img class="picDepot-BB" alt="" src="bb.png"><span><small>Preview</small>BB</span></button>
+    </div>
+  </div>
+</header>
+<main>
+<nav aria-label="Create a sound chip">
+  <button class="on" id="soundPage" aria-current="step"><b>1</b> Add sounds</button><i></i>
+  <button id="editPage"><b>2</b> Assign events</button><i></i>
+  <button id="buildPage"><b>3</b> Flash chip</button>
+</nav>
+<section id="workspace" class="soundsStep">
+  <div class="bar">
+    <div class="headingHint">
+      <h1 id="pageTitle" tabindex="0" aria-describedby="guide">Choose your sounds</h1>
+      <span id="guide" role="tooltip" hidden><span></span></span>
+    </div>
+    <button id="backToSounds" hidden>← Sounds</button>
+  </div>
+  <div class="grid">
+    <section class="panel" id="sourcePanel">
+      <div class="title"><h2><label for="soundProfile">Sound profile</label></h2><span id="profileState" class="num"></span></div>
+      <select id="soundProfile" aria-describedby="profileState">
+        <option value="BB">BB-8 · 24 sounds</option>
+        <option value="R">R2 · 23 sounds</option>
+      </select>
+      <div class="sourceFiles" data-drop="library">
+        <svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 21v5m6-10v14m6-20v25m6-18v11m6-24v34m6-24v17m6-20v20m6-14v11m6-7v5"/>
+        </svg>
+        <h3>Drop audio files here</h3>
+        <div class="row"><button id="add">Browse files</button> or <button id="folder">Choose folder</button></div>
+        <small>WAV, MP3, FLAC, M4A, OGG, AAC or Opus</small>
+      </div>
+      <p class="note">Audio is converted automatically. Your original files stay untouched.</p>
+    </section>
+    <section class="panel" id="libraryPanel" data-drop="library">
+      <div class="title"><h2>My sounds</h2><span class="num" id="libraryCount"></span></div>
+      <input type="file" id="folderFiles" webkitdirectory multiple hidden>
+      <button class="dropbox" data-drop="library" id="dropbox" hidden>+ Import more sounds</button>
+      <div class="selector"><select id="sourceFilter" aria-label="Filter sound library"><option value="all">All sounds</option><option value="unused">Unused</option><option value="fx">Effects</option><option value="BB">BB-8</option><option value="R">R2</option><option value="custom">Custom</option></select><input id="search" type="search" placeholder="Find a sound" aria-label="Find a sound"></div><div id="library" class="scroll"></div>
+
+      <p class="note" id="libraryHelp">Play a recording to select it for editing.</p>
+    </section>
+    <section class="panel" id="bankPanel" hidden>
+      <div class="title"><h2>Sound banks</h2><button class="replace" id="sample">▶ Try bank</button></div>
+      <select id="bank" aria-label="Choose sound bank"></select>
+<p id="bankNote" class="note"></p>
+<div id="slots" class="scroll"></div><aside id="accessory" hidden><strong id="accTitle"></strong><p id="accMeta"></p><p class="note" id="accDesc"></p></aside><div class="row"><button id="append" data-drop="add">+ Add to bank</button><button id="removeSlot" hidden>Remove last</button></div></section>
+
+    <section class="panel" id="eventPanel" hidden>
+      <div class="title"><h2>Events</h2><span class="num" id="targetLabel"></span></div>
+      <div class="eventbody"><div id="events" class="events"></div><div id="detail" class="detail"></div></div>
+    </section>
+  </div>
+  <p id="notice" role="status" class="notice"></p>
+  <footer><button id="toggle" class="play" aria-label="Play selected sound">▶</button><div class="track"><div id="now" class="name"></div><small id="source"></small></div>
+<input type="range" min="0" max="1000" value="0" id="seek" aria-label="Seek sound"><span class="clock" id="clock"></span><button id="trim">Edit clip</button><button id="exportAudio">Export audio</button></footer>
+</section>
+
+<section id="program" hidden>
+  <div class="bar">
+    <div><h1>Flash your chip</h1><p class="small" id="buildSummary"></p></div>
+    <button id="backToEvents">← Back to events</button>
+  </div>
+  <div class="steps">
+    <article>
+      <div class="title"><h2 id="reviewTitle">Current project</h2><span class="num" id="identity"></span></div>
+      <div id="projectReview">
+        <label class="affiliation" for="affiliation">Affiliation
+          <select id="affiliation"><option value="5">Resistance</option><option value="1">Scoundrel</option><option value="9">First Order</option></select>
+        </label>
+        <label class="row effectToggle"><input type="checkbox" checked id="effects"> Include blaster and thruster tracks</label>
+        <div class="readout" id="reviewList"></div>
+        <div id="omitted" hidden><span id="omittedText"></span> <button class="replace" id="reviewCustom">Review custom sounds</button></div>
+        <p class="note" id="encoderStatus"></p>
+      </div>
+      <div id="externalReview" hidden>
+        <div class="readout"><h3 id="imageFile"></h3><p class="note" id="imageInfo"></p><code id="digest"></code></div>
+        <p class="note">Flash will use this file. Your project edits are not part of it.</p>
+        <button id="useProject">Use current project</button>
+      </div>
+    </article>
+    <article>
+      <div class="title"><h2>Programmer</h2><span class="num">CH341A · 3.3 V</span></div>
+      <p>Check pin 1, 3.3 V power and signal levels. Connect the programmer and close any other programming apps.</p>
+      <div class="row actions"><button id="detect" class="primary">Detect chip</button><button id="read" disabled>Save backup</button></div>
+      <div class="readout" id="chipStatus" role="status"><h3 id="device">Waiting for detection</h3><p id="deviceInfo" class="note"></p></div>
+      <p class="note" id="flashHelp"></p>
+      <div class="row actions"><button id="flash" disabled>Flash &amp; verify</button><button id="verify" disabled>Verify only</button></div>
+    </article>
+  </div>
+  <p id="programStatus" role="status"></p>
+  <details id="advanced">
+    <summary>Advanced · BIN files and audio</summary>
+    <div id="encoderChoice" hidden>
+      <label class="row effectToggle"><input type="checkbox" id="preferBuiltin"> Use the built-in SP5 encoder (experimental)</label>
+      <p>Applies to new conversions until you close the app. Starter sounds and audio saved in portable projects stay unchanged.</p>
+    </div>
+    <p>A BIN is a ready-to-write copy of your sounds and events. Flash &amp; verify makes one automatically. Export a BIN to reuse it later or open one you already have.</p>
+    <div class="row actions"><button id="build">Export BIN…</button><button id="bin">Open BIN…</button></div>
+  </details>
+  <details class="log"><summary>Activity log</summary><pre id="log" aria-live="polite"></pre></details>
+</section>
+<dialog id="switchProfile" aria-labelledby="switchTitle" aria-describedby="switchDetails">
+  <h2 id="switchTitle">Replace event assignments?</h2>
+  <p id="switchDetails">Switching profiles resets Sleep, Activation, Remote and Beacon. Your recordings and accessory assignments stay in place.</p>
+  <div class="row actions"><button autofocus data-close="switchProfile">Cancel</button><button class="primary" id="applyProfile"></button></div>
+</dialog>
+<dialog id="audioExport">
+  <div class="title"><h2>Export audio</h2><button class="icon" data-close="audioExport" aria-label="Close">×</button></div>
+  <p id="exportName"></p>
+  <div class="row actions"><button id="wav">12 kHz WAV</button><button class="primary" id="sp5">Generalplus SP5</button></div>
+</dialog>
+<dialog id="clipEdit">
+  <div class="title"><h2>Edit a copy</h2><button class="icon" data-close="clipEdit" aria-label="Close">×</button></div>
+  <label>Clip name<input id="clipName" maxlength="240"></label>
+  <div class="row"><label>Start (s)<input type="number" step=".001" min="0" id="startTime"></label>
+  <label>End (s)<input type="number" step=".001" min="0" id="endTime"></label>
+  <label>Gain (dB)<input type="number" step="1" min="-40" max="18" id="gain"></label></div>
+  <label><input id="fade" type="checkbox" checked> Fade edges over 8 ms</label>
+  <label id="replaceLabel"><input id="replaceEdit" type="checkbox"> Replace the selected bank slot</label>
+  <p class="note" id="editHint"></p>
+  <div class="row actions"><button id="audition">Play edit</button><button class="primary" id="applyEdit">Add edited copy</button></div>
+</dialog>
+<dialog id="wait"><h2 id="busyTitle">Working</h2><p id="busyText"></p><progress id="progress"></progress></dialog>
+</main>
+<dialog id="picker"><div class="title"><h2 id="pickTitle">Choose a sound</h2><button class="icon" id="close" aria-label="Close">✕</button></div>
+<button id="newOne" class="dropbox">Import a new sound</button><input id="filter" type="search" placeholder="Search recordings" aria-label="Search recordings"><div id="choices" class="scroll"></div></dialog>
+<input id="files" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac" multiple hidden>
+<script src="library.js"></script>
+<script src="editor.js"></script>
+<script src="desktop.js"></script>
+</body></html>
