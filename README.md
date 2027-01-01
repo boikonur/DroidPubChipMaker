@@ -16,13 +16,18 @@ If the app won't open, run **CheckSetup.exe**. It tells you if you need to insta
 
 ## Connect the CH341A
 
-Unplug USB and remove the personality chip from the droid. Use **3.3 V for both power and SPI signals**. Some CH341A boards supply 3.3 V but still send 5 V signals that can damage the flash.
+Unplug USB and remove the personality chip from the droid. Use **3.3 V for both power and SPI signals**. Some black CH341A boards send 5 V signals even with 3.3 V at the power pin. If you cannot confirm both voltages, stop.
 
-Find the dot beside **pin 1** on the eight-pin Winbond flash. Match it to pin 1 on your adapter and use the **25xx / SPI** socket position. For jumper wires, follow the signal names below. Header positions vary by board.
+Match the markings on your board. On the **black MiniProgrammer shown here**, hold the USB plug to the left and choose **one** connection.
+
+- **A · Socket or clip adapter** — Use the left four columns marked **25xx**. Pin 1 is the fourth hole from the left in the top row. Match it to the adapter's pin 1 and the dot on the flash.
+- **B · Jumper wires** — Use the lower yellow SPI header. The numbers below the signal names are **flash pins**. Leave **5 V** disconnected.
+
+![Black CH341A with USB left. The 25xx socket uses the left four columns, 4 3 2 1 above 5 6 7 8. The lower header connects CLK to 6, CS to 1, MOSI to 5, MISO to 2, GND to 4 and 3.3 V to 8. Skip 5 V.](docs/ch341a-programmer.svg)
+
+**Flash chip, top view** · For jumper wires, check the [pull-ups on pins 3 and 7](docs/Programmer.md#flash-pin-table) before connecting USB.
 
 ![CH341A wiring for an eight-pin W25Q128JV seen from above. Pin 1 goes to CS0, 2 to MISO, 4 to GND, 5 to MOSI, 6 to SCK and 8 to 3.3 V. Pins 3 and 7 each need a pull-up to 3.3 V.](docs/ch341a-wiring.svg)
-
-[Pin table and pull-up values](docs/Programmer.md#connect-the-flash-chip).
 
 ## Write a chip
 
