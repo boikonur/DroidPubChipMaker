@@ -8,13 +8,39 @@ Use **Project → Check setup** to check the [Windows software and WCH driver](D
 
 - Launch **DroidPub - Chip Maker.exe** directly in Windows File Explorer. A restricted workspace can block USB access.
 - Use one CH341A in SPI mode with a Winbond W25Q128-family chip that reports `EF4018` (16 MiB). The app uses CS0 and accepts only this ID.
-- With USB disconnected, check pin 1 against the socket or adapter marking. Confirm **3.3 V power and signal levels** for the chip. The app cannot measure or set voltage. Keep the chip disconnected from any other power source.
-- Connect USB and close other programmer apps. Use the existing WCH parallel/SPI driver with the 32-bit `CH341DLL.DLL` or an existing WinUSB binding (experimental). WinUSB has only been tested in simulation. Keep a working driver in place.
+
+## Connect the flash chip
+
+Use this diagram for the **eight-pin, 3.3 V Winbond W25Q128JV** shown here. The numbers are the legs on the flash itself. The 16-pin package and the contacts on the personality card have different layouts.
+
+1. Remove the card from the droid. Disconnect USB and any other power before attaching or moving the chip.
+2. Check the programmer's specifications for **3.3 V on VCC and the SPI signals**. Some CH341A boards still send 5 V signals with a 3.3 V supply. If you can't confirm both voltages, stop. The app cannot measure or change them.
+3. **Using a socket or clip?** Look down at the marked side of the flash. Line up the dot by pin 1 with pin 1 on the adapter or clip. Follow the programmer's **25xx / SPI** marking for the adapter position and orientation. Leave the 24xx position empty.
+4. **Using jumper wires?** Match the labels in the table. The order of the pins on a separate header varies by board.
+
+![Top view of the flash with pin 1 at the upper left. The table below lists all eight connections.](ch341a-wiring.svg)
+
+| Flash pin | Flash label | CH341A connection |
+| --- | --- | --- |
+| 1 | /CS | CS0 (chip select) |
+| 2 | DO / IO1 | MISO (data from the flash) |
+| 3 | /WP / IO2 | Pull up to 3.3 V |
+| 4 | GND | GND (common ground) |
+| 5 | DI / IO0 | MOSI (data to the flash) |
+| 6 | CLK | SCK or SCLK (clock) |
+| 7 | /HOLD or /RESET / IO3 | Pull up to 3.3 V |
+| 8 | VCC | 3.3 V supply |
+
+**Pins 3 and 7** must both stay high for standard SPI. Check the adapter schematic for a path from each pin to 3.3 V. If the adapter already holds both high, no extra wires are needed. For a loose chip without pull-ups, use one 4.7 kΩ resistor from pin 3 to 3.3 V and a separate one from pin 7 to 3.3 V. Place a 100 nF ceramic capacitor close to the chip between pins 8 and 4.
+
+Check the [Winbond datasheet, section 3](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7159/W25Q128JV.pdf) for the pin layout and [Libreboot's SPI guide](https://libreboot.org/docs/install/spi.html) for CH341A voltage and pull-up details.
+
+Once the wiring is secure, connect USB and close other programmer apps. Keep a working driver in place. The app supports the WCH parallel/SPI driver with the 32-bit `CH341DLL.DLL` or an existing WinUSB binding (experimental, tested in simulation only).
 
 ## Write your project
 
 1. Click **Detect chip**. Look for `EF4018` and 16 MiB. Detect again if you change chips or encounter an error.
-2. If you want a copy of the old contents, click **Save backup** and choose a new filename. Backups are optional. A raw backup may contain data this app cannot reopen.
+2. Click **Save backup** and choose a new filename before erasing the original. A raw backup may contain data this app cannot reopen.
 3. Choose **Flash & verify**. Check the source, track count and affiliation in the confirmation window. **Choosing Yes erases the entire chip.** There is no automatic backup.
 4. Keep USB connected and the PC awake. Wait for **Programmed and verified**. Disconnect USB before removing the chip.
 
@@ -42,4 +68,4 @@ A BIN is a ready-to-write copy of a chip image. The normal workflow handles this
 
 ## What has been tested
 
-The Windows app detected a real Winbond EF4018 twice when opened directly from Windows. The [SPI simulator](../tests/ProgrammerTests.cs) passed 35 checks covering programming, backup, readback and error handling. A live erase, write, full-chip verification and droid playback are still untested.
+The Windows app detected a real Winbond EF4018 twice when opened directly from Windows. The [SPI simulator](../tests/ProgrammerTests.cs) passed 38 checks covering programming, backup, readback and error handling. A live erase, write, full-chip verification and droid playback are still untested.

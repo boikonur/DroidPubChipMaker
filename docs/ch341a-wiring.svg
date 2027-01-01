@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="492" viewBox="0 0 1080 492" role="img" aria-labelledby="title description">
+  <title id="title">CH341A to Winbond W25Q128JV, 3.3 V, SOIC-8 top view</title>
+  <desc id="description">Gold dot at top left by pin 1. Connect CS0 to 1, MISO to 2, ground to 4, MOSI to 5, SCK to 6 and 3.3 V to 8. Pins 3 and 7 each need a pull-up to 3.3 V if the adapter lacks one. Match signals by name on your programmer.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; fill: #f4f8ff }
+    .small { font-size: 23px; fill: #c3d4e5; font-weight: 400 }
+    .gold { fill: #ffce68 }
+    .signal { fill: #79e1e2 }
+    .supply { fill: #ffac9e }
+    .pin { fill: #0c1a2a; font-weight: 700 }
+    .lead { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round }
+  </style>
+  <rect width="1080" height="492" rx="20" fill="#0a192b"/>
+  <text x="40" y="52" font-size="33">CH341A <tspan class="signal">25xx / SPI</tspan></text>
+  <text x="1040" y="51" text-anchor="end" font-size="26">SOIC-8 · Top view <tspan class="gold">· 3.3 V only</tspan></text>
+  <path stroke="#33495f" stroke-width="2" d="M40 77H1040 M40 427H1040"/>
+
+  <!-- Flash package viewed from above. -->
+  <rect x="352" y="99" width="376" height="305" rx="20" fill="#1e334a" stroke="#607891" stroke-width="2"/>
+  <circle cx="382" cy="127" r="10" fill="#ffce68"/>
+  <text x="540" y="137" text-anchor="middle" font-size="27" letter-spacing="2">W25Q128JV</text>
+  <g fill="#c6d5e5">
+    <rect x="298" y="160" width="54" height="42" rx="6" fill="#ffce68"/>
+    <rect x="298" y="222" width="54" height="42" rx="6"/>
+    <rect x="298" y="284" width="54" height="42" rx="6"/>
+    <rect x="298" y="346" width="54" height="42" rx="6"/>
+    <rect x="728" y="346" width="54" height="42" rx="6"/>
+    <rect x="728" y="284" width="54" height="42" rx="6"/>
+    <rect x="728" y="222" width="54" height="42" rx="6"/>
+    <rect x="728" y="160" width="54" height="42" rx="6"/>
+  </g>
+
+  <!-- The outer labels are signal names on one programmer, not header positions. -->
+  <g font-size="28">
+    <g id="pin1">
+      <text x="40" y="190" class="signal">CS0</text>
+      <path d="M165 181H298" stroke="#79e1e2" class="lead"/>
+      <path d="M240 181l-17-10v20Z" fill="#79e1e2"/>
+      <text x="325" y="191" text-anchor="middle" class="pin">1</text>
+      <text x="380" y="190">/CS</text>
+    </g>
+    <g id="pin2">
+      <text x="40" y="252" class="signal">MISO</text>
+      <path d="M165 243H298" stroke="#79e1e2" class="lead"/>
+      <path d="M223 243l17-10v20Z" fill="#79e1e2"/>
+      <text x="325" y="253" text-anchor="middle" class="pin">2</text>
+      <text x="380" y="252">DO</text>
+    </g>
+    <g id="pin3">
+      <text x="40" y="314" class="gold">3.3 V</text>
+      <path d="M165 305h30l6-10 12 20 12-20 12 20 12-20 12 20 6-10H298" stroke="#ffce68" class="lead"/>
+      <text x="325" y="315" text-anchor="middle" class="pin">3</text>
+      <text x="380" y="314">/WP</text>
+    </g>
+    <g id="pin4">
+      <text x="40" y="376">GND</text>
+      <path d="M165 367H298" stroke="#c6d5e5" class="lead"/>
+      <text x="325" y="377" text-anchor="middle" class="pin">4</text>
+      <text x="380" y="376">GND</text>
+    </g>
+    <g id="pin5" text-anchor="end">
+      <text x="700" y="376">DI</text>
+      <text x="755" y="377" text-anchor="middle" class="pin">5</text>
+      <path d="M782 367H915" stroke="#79e1e2" class="lead"/>
+      <path d="M840 367l17-10v20Z" fill="#79e1e2"/>
+      <text x="1040" y="376" class="signal">MOSI</text>
+    </g>
+    <g id="pin6" text-anchor="end">
+      <text x="700" y="314">CLK</text>
+      <text x="755" y="315" text-anchor="middle" class="pin">6</text>
+      <path d="M782 305H915" stroke="#79e1e2" class="lead"/>
+      <path d="M840 305l17-10v20Z" fill="#79e1e2"/>
+      <text x="1040" y="314" class="signal">SCK</text>
+    </g>
+    <g id="pin7" text-anchor="end">
+      <text x="700" y="252" font-size="25">/HOLD or /RESET</text>
+      <text x="755" y="253" text-anchor="middle" class="pin">7</text>
+      <path d="M782 243h30l6-10 12 20 12-20 12 20 12-20 12 20 6-10H915" stroke="#ffce68" class="lead"/>
+      <text x="1040" y="252" class="gold">3.3 V</text>
+    </g>
+    <g id="pin8" text-anchor="end">
+      <text x="700" y="190">VCC</text>
+      <text x="755" y="191" text-anchor="middle" class="pin">8</text>
+      <path d="M782 181H915" stroke="#ffac9e" class="lead"/>
+      <text x="1040" y="190" class="supply">3.3 V</text>
+    </g>
+  </g>
+
+  <circle cx="49" cy="459" r="9" fill="#ffce68"/>
+  <text x="75" y="467" class="small">Pin 1 marker</text>
+  <path d="M319 459h14l5-8 10 16 10-16 10 16 10-16 10 16 5-8h14" stroke="#ffce68" class="lead"/>
+  <text x="425" y="467" class="small">Pull-up resistor (one per pin, if absent on adapter)</text>
+</svg>
