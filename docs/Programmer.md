@@ -11,32 +11,30 @@ Use **Project → Check setup** to check the [Windows software and WCH driver](D
 
 ## Connect the flash chip
 
-These diagrams show the **eight-pin, 3.3 V Winbond W25Q128JV**. Pin numbers refer to the legs on the flash itself. The 16-pin package and the contacts on the personality card have different layouts.
+This diagram shows the **eight-pin, 3.3 V Winbond W25Q128JV**. Pin numbers refer to the legs on the flash itself. The 16-pin package and the contacts on the personality card have different layouts.
 
 1. Remove the card from the droid. Disconnect USB and any other power before attaching or moving the chip.
 2. Check the programmer's specifications for **3.3 V on VCC and the SPI signals**. Some CH341A boards still send 5 V signals with a 3.3 V supply. If you can't confirm both voltages, stop. The app cannot measure or change them.
 
 ### Programmer side
 
-This photo shows one **black CH341A MiniProgrammer** with the USB plug on the left. Check the labels on the underside of your board. If they differ, follow your board's markings and match the signal names in the [flash pin table](#flash-pin-table).
+For **jumper wires**, leave the socket empty. Hold the black CH341A MiniProgrammer with USB on the left. Use the lower yellow row and check the labels underneath. If your board differs, match the signals in the [pin table](#flash-pin-table).
 
-![Top of the black CH341A with its 25xx socket numbered and the lower yellow SPI header mapped to flash pins. The two options are described below.](ch341a-programmer.svg)
+![Wires from the lower yellow CH341A header to the W25Q128JV. CLK goes to pin 6, CS to 1, MOSI to 5, MISO to 2, GND to 4 and 3.3 V to 8. Leave 5 V disconnected. Pins 3 and 7 have separate pull-ups.](ch341a-wiring.svg)
 
-**A · Socket or clip adapter** — Raise the lever. Use the four columns closest to USB, marked **25xx**. From left to right, the top row is **4 3 2 1** and the bottom row is **5 6 7 8**. Position the adapter's pin 1 in the fourth hole of the top row, then lower the lever. If using a clip, match its pin 1 to the dot on the flash. Leave the 24xx half empty.
-
-**B · Jumper wires** — Leave the socket empty. Use the lower yellow row in the photo. The upper row is for the mode jumper and serial connections. The numbers below refer to the **flash chip**.
+The flash is shown **from above**, with the pin 1 dot at the top right. Follow each colored wire to its numbered leg. A gap at a crossing means the wires pass each other. Only the red dots join wires.
 
 | Lower header, left to right | CLK | CS | MOSI | MISO | GND | 3.3 V | 5 V |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Flash pin | 6 | 1 | 5 | 2 | 4 | 8 | **Leave open** |
 
-The pictured board has a typo. **MIOS** on the underside means **MISO** (data from the flash). Check the pull-ups on flash pins 3 and 7 below. **Never connect the 5 V pin.**
+The pictured board prints **MIOS** for **MISO** on the underside. Check the [pull-ups on pins 3 and 7](#flash-pin-table) before connecting USB.
 
-[Top photo](https://commons.wikimedia.org/wiki/File:CH341A_USB_top_view.jpg) and [underside labels](https://commons.wikimedia.org/wiki/File:CH341A_USB_bottom_view.jpg) by RAIL P (RAIL.PHOTOGRAPHY) / [CC0](https://creativecommons.org/publicdomain/zero/1.0/) / Wikimedia Commons. Pin markings added for this guide.
+**Using a socket or clip adapter instead?** Disconnect the jumper wires. Raise the lever and use the [four columns marked 25xx](ch341a-programmer.svg) closest to USB. Pin 1 goes in the fourth hole from the left in the upper row. Lower the lever. If using a clip, match its pin 1 to the dot on the flash. Leave the 24xx half empty.
+
+[Top photo](https://commons.wikimedia.org/wiki/File:CH341A_USB_top_view.jpg) and [underside labels](https://commons.wikimedia.org/wiki/File:CH341A_USB_bottom_view.jpg) by RAIL P (RAIL.PHOTOGRAPHY) / [CC0](https://creativecommons.org/publicdomain/zero/1.0/) / Wikimedia Commons. Wiring and labels added for this guide.
 
 ### Flash pin table
-
-![Top view of the flash with pin 1 at the upper left. The table below lists all eight connections.](ch341a-wiring.svg)
 
 | Flash pin | Flash label | CH341A connection |
 | --- | --- | --- |

@@ -18,16 +18,13 @@ If the app won't open, run **CheckSetup.exe**. It tells you if you need to insta
 
 Unplug USB and remove the personality chip from the droid. Use **3.3 V for both power and SPI signals**. Some black CH341A boards send 5 V signals even with 3.3 V at the power pin. If you cannot confirm both voltages, stop.
 
-Match the markings on your board. On the **black MiniProgrammer shown here**, hold the USB plug to the left and choose **one** connection.
+With the **USB plug on the left**, use the lower yellow row on the black CH341A shown here. Leave the socket empty. Match the signal names to your board's labels before wiring.
 
-- **A · Socket or clip adapter** — Use the left four columns marked **25xx**. Pin 1 is the fourth hole from the left in the top row. Match it to the adapter's pin 1 and the dot on the flash.
-- **B · Jumper wires** — Use the lower yellow SPI header. The numbers below the signal names are **flash pins**. Leave **5 V** disconnected.
+![CH341A to W25Q128JV, top view. Follow CLK to pin 6, CS to 1, MOSI to 5, MISO to 2, GND to 4 and 3.3 V to 8. Leave 5 V open. Pins 3 and 7 each need a pull-up to 3.3 V.](docs/ch341a-wiring.svg)
 
-![Black CH341A with USB left. The 25xx socket uses the left four columns, 4 3 2 1 above 5 6 7 8. The lower header connects CLK to 6, CS to 1, MOSI to 5, MISO to 2, GND to 4 and 3.3 V to 8. Skip 5 V.](docs/ch341a-programmer.svg)
+The dot marks **pin 1** at the top right of the flash. Only the red dots join wires. [Check the pull-ups on pins 3 and 7](docs/Programmer.md#flash-pin-table) before connecting USB.
 
-**Flash chip, top view** · For jumper wires, check the [pull-ups on pins 3 and 7](docs/Programmer.md#flash-pin-table) before connecting USB.
-
-![CH341A wiring for an eight-pin W25Q128JV seen from above. Pin 1 goes to CS0, 2 to MISO, 4 to GND, 5 to MOSI, 6 to SCK and 8 to 3.3 V. Pins 3 and 7 each need a pull-up to 3.3 V.](docs/ch341a-wiring.svg)
+**Using a clip or socket adapter?** Follow the [25xx socket photo](docs/ch341a-programmer.svg) instead of the jumper wires.
 
 ## Write a chip
 
