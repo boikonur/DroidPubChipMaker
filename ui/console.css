@@ -19,7 +19,7 @@ header{background:linear-gradient(180deg,#0b1425b5,#14233b70);box-shadow:0 6px 2
 main,.wrap{width:min(1520px,94%);margin:auto}
 .row,header>div,.bar,.title,.controls,footer,.brand,#targets,.target,.selector,.statusRow{display:flex;align-items:center;gap:10px}
 .wrap{min-height:92px;justify-content:space-between;gap:16px}
-.brand{font-family:'Segoe UI Variable Display','Segoe UI',sans-serif;font-size:clamp(16px,1.52vw,22px);font-weight:750;letter-spacing:.025em;line-height:1.22}.brand img{width:37px;height:37px}
+.brand{font-family:'Segoe UI Variable Display','Segoe UI',sans-serif;font-size:clamp(16px,1.52vw,22px);font-weight:750;letter-spacing:.025em;line-height:1.22}.brand img{width:46px;height:46px;flex:none}
 #targets{background:#08152866;border:1px solid var(--line);border-radius:8px;box-shadow:inset 0 1px 9px #0e162a47;gap:3px;padding:4px}
 #targets button{border:1px solid transparent;background:none;color:#e3edf9;text-align:left;justify-content:center;min-width:139px;padding:5px 12px;font-weight:700;gap:7px}
 #targets button:hover{background:#77ceff18}

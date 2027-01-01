@@ -32,7 +32,8 @@ Use the folder layout below. Do not mix recordings from different packs. Each `.
 | `library.json` | Labels, categories and cue descriptions for 54 positions |
 | `media/wav/0.wav` through `53.wav` | 12 kHz mono 16-bit PCM, 44-byte WAV headers |
 | `media/sp5/0.sp5` through `53.sp5` | Matching SP5 tracks, optional for plain audio. Keep the originals to preserve embedded light cues. |
-| `ui/mark.png`, `ui/bb.png`, `ui/rc.png` and `app.ico` | Optional local artwork. The repository includes vector alternatives. |
+| `ui/mark.svg` and `DroidPub.ico` | Editor and guide logo, and the icon embedded in the Windows executables. |
+| `ui/bb.png` and `ui/rc.png` | Optional body previews. The repository includes vector alternatives. |
 
 ## Where to make changes
 

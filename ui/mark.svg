@@ -1,3 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" stroke="#e0f2ff" stroke-width="1.5" stroke-linecap="round">
-  <path stroke-width="4" d="M22 7v11m14-11v11m14-11v11M22 54v11m14-11v11m14-11v11M7 22h11M7 36h11M7 50h11m36-28h11M54 36h11M54 50h11"/><rect x="15" y="15" width="42" height="42" rx="8" fill="#192f47"/><path stroke="#ffda87" stroke-width="4" d="M23 36h4l4-9 7 19 5-13 3 3h4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="#eff7ff" stroke="#0a192b" stroke-width="1" stroke-linejoin="round">
+  <title>Droid Pub Chip Maker</title>
+  <circle cx="19.8" cy="23.6" r="6"/>
+  <circle cx="33.8" cy="14.6" r="3.9"/>
+  <path fill-rule="evenodd" d="M11.8 55.7A39.7 39.7 0 0 1 62.5 23a14 14 0 0 1 21.7 15.6 39.6 39.6 0 0 1 6.7 17.1 4.4 4.4 0 0 1-4.4 4.9H40a2.3 2.3 0 0 0-2.3 2.3V71a6 6 0 0 1-12 0v-8.1a2.3 2.3 0 0 0-2.3-2.3h-7.2a4.4 4.4 0 0 1-4.4-4.9ZM78.6 33.6a7.3 7.3 0 1 0-14.6 0 7.3 7.3 0 1 0 14.6 0Z"/>
+  <path fill-rule="evenodd" d="M16 65.7a1 1 0 0 1 1-1h3.8a1 1 0 0 1 1 1V71a10 10 0 0 0 20 0v-5.3a1 1 0 0 1 1-1h56.4a14.3 14.3 0 0 1 14.3 14.3v11a14.5 14.5 0 0 1-14.5 14.5H86a11 11 0 0 1-11 10H27a11 11 0 0 1-11-11ZM86 75.4v18.4h10.8a6 6 0 0 0 6-6v-8a4.4 4.4 0 0 0-4.4-4.4Z"/>
+  <path d="M38.4 100.6 53 79m5.4 21.6L73 79" fill="none" stroke-width="8.5" stroke-linecap="round"/>
+  <path fill="#ffca60" d="M88.4 9.5h12.4a4.6 4.6 0 0 1 4.6 4.6v.5h2.5a1.9 1.9 0 0 1 0 3.8h-2.5v1.3h2.5a1.9 1.9 0 0 1 0 3.8h-2.5v1.3h2.5a1.9 1.9 0 0 1 0 3.8h-2.5a4.6 4.6 0 0 1-4.6 4.3H88.4a4.6 4.6 0 0 1-4.6-4.3h-2.5a1.9 1.9 0 0 1 0-3.8h2.5v-1.3h-2.5a1.9 1.9 0 0 1 0-3.8h2.5v-1.3h-2.5a1.9 1.9 0 0 1 0-3.8h2.5v-.5a4.6 4.6 0 0 1 4.6-4.6Z"/>
+  <rect x="88.1" y="14.4" width="13" height="13.5" rx="2" fill="#102237" stroke="none"/>
 </svg>

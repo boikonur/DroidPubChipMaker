@@ -19,7 +19,7 @@ try {
     # test outputs and local settings must not flow into the default package.
     $sources = 'Project.cs','Audio.cs','AudioWorker.cs','Desktop.cs','SetupCheck.cs','Programmer.cs','WinUsbSpi.cs','Sp5.cs','ManagedSp5.cs','Rom.cs'
     Copy-Item -LiteralPath $sources -Destination $build
-    Copy-Item -LiteralPath 'library.json','make-media.js','README.md','build.ps1','app.manifest' -Destination $build
+    Copy-Item -LiteralPath 'library.json','make-media.js','README.md','build.ps1','app.manifest','DroidPub.ico' -Destination $build
     Copy-Item -LiteralPath 'ui\index.html','ui\editor.js','ui\desktop.js','ui\console.css','ui\desktop.css','ui\mark.svg','ui\bb.svg','ui\rc.svg' -Destination "$build\ui"
     Copy-Item -LiteralPath 'docs\Dependencies.md','docs\Sp5.md' -Destination "$build\docs"
     Copy-Item -LiteralPath 'tools\Examples.cs' -Destination "$build\tools"

@@ -43,7 +43,7 @@ try {
     $sources = @('Project.cs','Audio.cs',"/r:$codec","/r:$programmer",'/r:System.Web.Extensions.dll')
     $win = @('/target:winexe','/win32manifest:app.manifest','/r:System.Windows.Forms.dll','/r:System.Drawing.dll',
         '/r:vendor\Microsoft.Web.WebView2.Core.dll','/r:vendor\Microsoft.Web.WebView2.WinForms.dll')
-    if (Test-Path 'app.ico') {$win += '/win32icon:app.ico'}
+    $win += '/win32icon:DroidPub.ico'
     & $csc @opts /target:exe "/out:$out\ChipAudio.exe" AudioWorker.cs "/r:$codec"
     if ($LASTEXITCODE) { throw 'Audio worker compilation failed.' }
     $indexArgs = @('make-media.js',$out)

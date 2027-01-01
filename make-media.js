@@ -7,9 +7,9 @@ const root = process.argv[2];
 const encodeDemo=process.argv.includes('--encode-demo');
 if (!root || clips.length !== 54) throw Error('Run via build.ps1 with the 54-entry catalog.');
 const dest = (...parts) => path.join(root, ...parts);
-// The private build can use the owner's Droid Pub artwork. Source builds use vector icons.
+// Local artwork can override the two body previews.
 let html=fs.readFileSync('ui/index.html','utf8');
-for (const name of ['mark','rc','bb']) {
+for (const name of ['rc','bb']) {
   if(!fs.existsSync('ui/'+name+'.png')) html=html.replaceAll(name+'.png',name+'.svg');
 }
 fs.writeFileSync(dest('ui','index.html'),html);
